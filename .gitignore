@@ -1,0 +1,8 @@
+node_modules/
+release/
+dist/
+.vite/
+*.local
+.DS_Store
+Thumbs.db
+密码.png
