@@ -1,0 +1,297 @@
+main {
+  --edge: 5vw;
+  min-height: max(600px, 100svh);
+  background: #070808;
+}
+main:before {
+  background:
+    linear-gradient(0deg, #040506f7, transparent 44%, transparent 78%, #0006),
+    linear-gradient(90deg, #0307088c, transparent 46%, #04060688);
+  transition: opacity 0.6s;
+}
+main video {
+  animation: splice 0.48s ease-out;
+  filter: saturate(0.83) brightness(0.87);
+}
+@keyframes splice {
+  from {
+    filter: brightness(1.4) blur(4px);
+    transform: scale(1.045);
+  }
+}
+main .sleeve > div {
+  left: 6%;
+  bottom: 33%;
+  z-index: 1;
+}
+main h1 {
+  font-size: clamp(52px, 6vw, 96px);
+}
+main .sleeve p {
+  color: #ede9de;
+  letter-spacing: 0.12em;
+  font-size: 12px;
+}
+main .photo {
+  left: 8%;
+  right: auto;
+  top: auto;
+  bottom: calc(33% + clamp(120px, 11vw, 180px));
+  width: clamp(150px, min(17vw, 29svh), 256px);
+  transform: rotate(-8deg);
+  box-shadow:
+    0 14px 34px #0008,
+    4px 5px #bcbcb2;
+}
+main .photo:hover {
+  transform: perspective(600px) rotateY(var(--twist, 0deg)) rotate(2deg)
+    scale(1.07);
+}
+main .photo:active {
+  transform: rotate(-4deg) scale(0.95);
+}
+main nav {
+  left: auto;
+  right: 6%;
+  top: 46%;
+  bottom: auto;
+  transform: translateY(-50%);
+  display: block;
+  width: clamp(275px, 25vw, 410px);
+  text-align: left;
+}
+main nav button,
+main nav button:last-child {
+  border: 0;
+  padding: clamp(12px, 2svh, 24px) 0;
+  gap: 16px;
+  font-size: clamp(17px, 1.35vw, 24px);
+  text-shadow: 0 2px 9px #000;
+  transition: transform 0.4s;
+}
+main nav button:before {
+  top: auto;
+  bottom: 0;
+  background: #ece5d2;
+  height: 1px;
+  box-shadow: none;
+}
+main nav button:after {
+  content: "";
+  position: absolute;
+  inset: auto 0 0;
+  height: 1px;
+  background: #fff4;
+}
+main nav em {
+  display: block;
+  font: italic clamp(19px, 1.7vw, 30px) Georgia;
+  color: #fff9ec;
+}
+main nav button:is(:hover, :focus-visible) {
+  transform: translateX(-10px);
+  color: white;
+}
+main nav small {
+  color: #ddd9ce;
+}
+.strip {
+  position: absolute;
+  bottom: 69px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: min(61vw, 740px);
+  display: flex;
+  padding: 10px 0;
+  background: #0a0908;
+  box-shadow: 0 8px 28px #0006;
+  touch-action: pan-y;
+}
+.strip:before,
+.strip:after {
+  content: "";
+  position: absolute;
+  inset: 2px 0 auto;
+  height: 5px;
+  background: repeating-linear-gradient(
+    90deg,
+    transparent 0 5px,
+    #c7bfa588 5px 12px,
+    transparent 12px 17px
+  );
+}
+.strip:after {
+  top: auto;
+  bottom: 2px;
+}
+.strip button {
+  width: 12.5%;
+  padding: 0 2px;
+  transition: transform 0.3s;
+}
+.strip button img {
+  aspect-ratio: 1.55;
+  object-fit: cover;
+  opacity: 0.58;
+  filter: saturate(0.5);
+  transition: 0.35s;
+}
+.strip button:is(:hover, :focus-visible, [aria-pressed="true"]) img {
+  opacity: 1;
+  filter: none;
+  outline: 1px solid #f4ede1;
+}
+.strip button:hover {
+  transform: translateY(-4px);
+}
+.hopper {
+  position: absolute;
+  width: 12%;
+  bottom: calc(100% - 6px);
+  transform: translateX(-50%);
+  transition: left 0.52s cubic-bezier(0.22, 0.82, 0.24, 1);
+  pointer-events: none;
+}
+.hopper img {
+  animation: hop 0.55s both;
+  filter: drop-shadow(0 4px 6px #0006);
+}
+@keyframes hop {
+  50% {
+    transform: translateY(-16px) rotate(-12deg);
+  }
+}
+main .transport {
+  left: 50%;
+  bottom: 14px;
+  transform: translateX(-50%);
+  font: italic 17px Georgia;
+}
+main .transport span {
+  min-width: 14ch;
+}
+main .transport button {
+  font-size: 11px;
+}
+.cinema,
+main .pause {
+  position: absolute;
+  bottom: 25px;
+  font-size: 13px;
+  z-index: 3;
+  text-shadow: 0 1px 5px black;
+}
+.cinema {
+  left: var(--edge);
+  display: flex;
+  align-items: center;
+  gap: 9px;
+}
+main:has(.cinema[aria-pressed="true"])
+  :is(.photo, .sleeve, header, .strip, .pause, .transport),
+#root:has(.cinema[aria-pressed="true"]) .sound {
+  visibility: hidden;
+  opacity: 0;
+}
+main:has(.cinema[aria-pressed="true"]):before,
+main:has(.cinema[aria-pressed="true"]):after {
+  opacity: 0;
+}
+main:has(.cinema[aria-pressed="true"]) video {
+  object-fit: contain;
+  filter: none;
+  background: black;
+}
+main:has(.cinema[aria-pressed="true"]) .cinema {
+  opacity: 0.6;
+}
+@media (max-width: 760px) {
+  main {
+    --edge: 6vw;
+    min-height: max(720px, 100svh);
+  }
+  main .photo {
+    width: clamp(120px, 28vw, 150px);
+    right: 8%;
+    left: auto;
+    top: 14%;
+    bottom: auto;
+    transform: rotate(7deg);
+  }
+  main .sleeve > div {
+    bottom: 61%;
+  }
+  main h1 {
+    font-size: clamp(40px, 10vw, 61px);
+  }
+  main .sleeve p {
+    margin-left: 2px;
+    font-size: 10px;
+  }
+  main nav {
+    top: 42%;
+    transform: none;
+    left: 6%;
+    width: 88%;
+  }
+  main nav button,
+  main nav button:last-child {
+    padding: clamp(9px, 1.3svh, 14px) 0;
+    font-size: 16px;
+  }
+  main nav em {
+    font-size: 18px;
+  }
+  main nav button:is(:hover, :focus-visible) {
+    transform: none;
+  }
+  .strip {
+    width: 90%;
+    bottom: 65px;
+  }
+  .strip button img {
+    aspect-ratio: 1;
+  }
+  main .transport {
+    font-size: 14px;
+    bottom: 12px;
+  }
+  .cinema,
+  main .pause {
+    font-size: 11px;
+    bottom: 23px;
+  }
+  .cinema {
+    font-size: 0;
+    gap: 0;
+    padding: 10px;
+    bottom: 12px;
+    left: 3%;
+  }
+  main .pause {
+    right: 4%;
+  }
+}
+@media (max-width: 420px) {
+  main .transport {
+    left: 45%;
+  }
+  .hopper {
+    width: 15%;
+  }
+}
+@media (min-width: 761px) and (max-height: 720px) {
+  main .photo {
+    bottom: calc(35% + 119px);
+    width: 165px;
+  }
+  main .sleeve > div {
+    bottom: 35%;
+  }
+  .strip {
+    width: min(56vw, 560px);
+  }
+  main h1 {
+    font-size: 58px;
+  }
+}

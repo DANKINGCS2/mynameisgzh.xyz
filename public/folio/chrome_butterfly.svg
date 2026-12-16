@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="800" height="800" viewBox="0 0 800 800">
+<defs>
+  <linearGradient id="chrome" x1="0" y1="0" x2="0" y2="1">
+    <stop offset="0" stop-color="#ffffff"/><stop offset="0.18" stop-color="#8b95a6"/>
+    <stop offset="0.36" stop-color="#f6f8fc"/><stop offset="0.52" stop-color="#515a6a"/>
+    <stop offset="0.68" stop-color="#dfe7f2"/><stop offset="0.84" stop-color="#8c96a8"/>
+    <stop offset="1" stop-color="#f2f5fb"/>
+  </linearGradient>
+  <linearGradient id="pink" x1="0" y1="0" x2="1" y2="1">
+    <stop offset="0" stop-color="#ffe6fb"/><stop offset="0.4" stop-color="#ff8ddf"/>
+    <stop offset="0.72" stop-color="#b45bff"/><stop offset="1" stop-color="#4c2dff"/>
+  </linearGradient>
+  <filter id="shadow" x="-30%" y="-30%" width="160%" height="160%">
+    <feDropShadow dx="0" dy="10" stdDeviation="9" flood-color="#000" flood-opacity="0.45"/>
+  </filter>
+  <filter id="bevel"><feGaussianBlur in="SourceAlpha" stdDeviation="4"/><feSpecularLighting surfaceScale="3" specularConstant="1.2" specularExponent="22" result="spec"><fePointLight x="220" y="80" z="220"/></feSpecularLighting><feComposite in="spec" in2="SourceAlpha" operator="in" result="spec2"/><feComposite in="SourceGraphic" in2="spec2" operator="arithmetic" k1="0" k2="1" k3="0.9" k4="0"/></filter>
+</defs>
+
+    <g filter="url(#shadow)" stroke="#f8fbff" stroke-width="8" stroke-linejoin="round">
+      <path d="M400 400 C300 240 150 150 95 240 C60 300 110 390 220 420 C110 440 100 545 180 580 C270 620 355 520 400 440 Z" fill="url(#chrome)"/>
+      <path d="M400 400 C500 240 650 150 705 240 C740 300 690 390 580 420 C690 440 700 545 620 580 C530 620 445 520 400 440 Z" fill="url(#chrome)"/>
+      <path d="M400 430 C345 490 300 600 335 660 C365 710 430 620 400 430 Z" fill="url(#pink)"/>
+      <path d="M400 430 C455 490 500 600 465 660 C435 710 370 620 400 430 Z" fill="url(#pink)"/>
+      <ellipse cx="400" cy="410" rx="20" ry="90" fill="url(#chrome)"/>
+      <path d="M390 330 C355 270 330 245 305 225 M410 330 C445 270 470 245 495 225" fill="none" stroke-linecap="round"/>
+    </g>
+    <g fill="none" stroke="rgba(255,255,255,.55)" stroke-width="7" stroke-linecap="round">
+      <path d="M160 250 C210 235 280 290 330 370"/><path d="M645 250 C590 235 520 290 470 370"/>
+      <circle cx="200" cy="470" r="38"/><circle cx="600" cy="470" r="38"/>
+    </g>
+    </svg>

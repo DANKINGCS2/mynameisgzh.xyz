@@ -1,0 +1,353 @@
+body:has(.book) {
+  background:
+    linear-gradient(120deg, #070d0eeb, #0a1414c9 50%, #080b0cf5),
+    url(/tape/roll20.webp) center/cover fixed;
+}
+.book {
+  max-width: 1200px;
+  min-height: 100svh;
+  color: #f3ecda;
+  line-height: 1.55;
+}
+.book h2 {
+  font: italic clamp(55px, 8vw, 112px)/1 Georgia;
+  letter-spacing: -0.075em;
+  margin: 0;
+}
+.mast,
+.spread,
+.tabs,
+.paging,
+.digits,
+.deadline {
+  display: flex;
+  align-items: center;
+}
+.mast {
+  justify-content: space-between;
+  margin: 38px 0 26px;
+}
+.deadline {
+  position: absolute;
+  left: 50%;
+  transform: translateX(-50%);
+  top: 31px;
+  gap: 10px;
+  color: #fff7df;
+  font: italic 16px Georgia;
+  text-shadow: 0 1px 6px black;
+  white-space: nowrap;
+}
+.deadline b {
+  font: 12px monospace;
+  border-bottom: 1px dashed;
+  padding-bottom: 2px;
+}
+main:has(.cinema[aria-pressed="true"]) .deadline {
+  visibility: hidden;
+}
+.clockpop {
+  width: min(420px, 95vw);
+  padding: 26px;
+  background: #0e191a url(/tape/dust.webp) center/cover;
+}
+.clockpop .countdown {
+  clear: both;
+  padding-top: 26px;
+}
+.countdown {
+  position: relative;
+  min-width: 310px;
+  padding-left: 62px;
+}
+.countdown:before {
+  content: "";
+  background: url(/tape/tokki33.webp) center/contain no-repeat;
+  position: absolute;
+  width: 68px;
+  height: 72px;
+  left: -9px;
+  top: 25px;
+  transform: rotate(-12deg);
+}
+.clockpop .countdown {
+  padding-left: 0;
+  min-width: 0;
+}
+.clockpop .countdown:before {
+  left: auto;
+  right: 0;
+  top: 0;
+  width: 52px;
+}
+.date,
+.units {
+  font: 11px monospace;
+  letter-spacing: 0.05em;
+  color: #c7c9b8;
+}
+.countdown h3 {
+  font: italic 21px Georgia;
+  margin: 5px 0;
+}
+.digits {
+  gap: 14px;
+  text-align: center;
+  font-size: 10px;
+  color: #d3cbb8;
+}
+.digits b {
+  display: block;
+  font: normal 30px/1.15 Georgia;
+  color: #faf2db;
+  font-variant-numeric: tabular-nums;
+  animation: tick 0.4s;
+}
+@keyframes tick {
+  from {
+    transform: rotateX(-65deg);
+    opacity: 0.4;
+  }
+}
+.units {
+  margin-top: 6px;
+}
+.tabs {
+  flex-wrap: wrap;
+  gap: 6px 20px;
+}
+.tabs button {
+  color: #b1bdb8;
+  padding: 9px 0;
+  font-size: 14px;
+}
+.tabs button:is(:hover, [aria-pressed="true"]) {
+  color: #ffedbc;
+}
+.chapters {
+  gap: 4vw;
+  border-block: 1px solid #e6ead34a;
+}
+.chapters button {
+  padding: 15px 0;
+}
+.chapters [aria-pressed="true"] {
+  box-shadow: 0 2px #ffedbc;
+}
+.page {
+  animation: appear 0.45s;
+  padding-top: 18px;
+}
+.bands button {
+  font: italic 22px Georgia;
+}
+.spread {
+  gap: 7%;
+  margin: 24px 0;
+  justify-content: center;
+}
+.spread > div {
+  min-width: 0;
+  flex: 1;
+}
+.spread .proof {
+  flex: 1.4;
+  background: #ece7d8;
+  color: #242923;
+  padding: 12px 12px 0;
+  position: relative;
+  transform: rotate(-1.5deg);
+  box-shadow:
+    0 20px 40px #0007,
+    4px 5px #9f9f92;
+}
+.proof:before {
+  content: "";
+  position: absolute;
+  top: -18px;
+  left: 33%;
+  width: 34%;
+  height: 34px;
+  background: url(/tape/tape.webp) center/100% 100%;
+  z-index: 1;
+  pointer-events: none;
+}
+.negative {
+  display: block;
+  width: 100%;
+  touch-action: pan-y;
+}
+.proof img {
+  width: 100%;
+  height: clamp(260px, 37vh, 475px);
+  object-fit: contain;
+  background: #171917;
+  animation: print 0.5s;
+}
+.paging {
+  justify-content: space-between;
+  font: italic 18px Georgia;
+}
+.paging button {
+  padding: 10px;
+  font-size: 22px;
+}
+.paging button:hover {
+  color: #9c4626;
+}
+.paging button:disabled {
+  visibility: hidden;
+}
+.notes h3 {
+  font-size: clamp(38px, 5vw, 74px);
+  letter-spacing: -0.055em;
+  margin: 0;
+}
+.tag {
+  width: min(230px, 72%);
+  margin: -12% 0 -14%;
+  pointer-events: none;
+}
+.pick {
+  gap: 6px;
+}
+.pick button {
+  border: 1px solid #ffffff38;
+  padding: 7px 12px;
+  border-radius: 50px;
+}
+.pick [aria-pressed="true"] {
+  background: #efdfbd;
+  color: #101817 !important;
+}
+.book .archive {
+  padding: 0;
+  max-width: 760px;
+  margin: auto;
+}
+.book .screen {
+  box-shadow: 0 18px 45px #0008;
+}
+.book .go {
+  margin-top: 25px;
+}
+.jacket {
+  margin: 70px 0 32px;
+  position: relative;
+}
+.jacket img {
+  width: 100%;
+  height: clamp(250px, 42vh, 480px);
+  object-fit: contain;
+  background: #080c0c;
+  transform: rotate(-2deg);
+  border: 8px solid #e8e5db;
+}
+.jacket h2 {
+  position: absolute;
+  left: 3%;
+  bottom: -12px;
+  text-shadow: 0 2px 24px black;
+}
+.contacts h2 {
+  margin-top: 60px;
+}
+.contacts .qr {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  align-items: start;
+}
+.qr details {
+  background: #eee8d8;
+  color: #151a19;
+  width: min(42%, 220px);
+  padding: 10px;
+  box-shadow: 0 15px 30px #0007;
+  transform: rotate(-3deg);
+}
+.qr details:nth-child(even) {
+  transform: rotate(3deg);
+}
+.qr summary,
+.qr details[open] summary {
+  color: inherit;
+}
+.qr details[open] summary img {
+  display: none;
+}
+.qr details[open] > img {
+  animation: tick 0.5s;
+}
+@media (max-width: 760px) {
+  .deadline {
+    top: 72px;
+    font-size: 14px;
+  }
+  main .photo {
+    top: 16%;
+  }
+  .mast {
+    align-items: start;
+    flex-direction: column;
+    gap: 22px;
+    margin: 30px 0 18px;
+  }
+  .countdown {
+    min-width: 0;
+  }
+  .digits {
+    gap: 10px;
+  }
+  .digits b {
+    font-size: 26px;
+  }
+  .spread {
+    display: block;
+  }
+  .proof img {
+    height: clamp(185px, 55vw, 310px);
+  }
+  .spread > div + div {
+    margin-top: 28px;
+  }
+  .chapters {
+    gap: 0;
+    justify-content: space-between;
+  }
+  .chapters button {
+    font-size: 12px;
+  }
+  .bands {
+    justify-content: space-between;
+    gap: 5px;
+  }
+  .bands button {
+    font-size: 18px;
+  }
+  .tag {
+    width: 150px;
+    margin: -20px auto -30px;
+  }
+  .book {
+    padding-inline: 5vw;
+  }
+}
+
+.proof img,.jacket img{background:transparent;width:auto;height:auto;max-width:100%;max-height:clamp(300px,42vh,490px);margin:auto}
+.spread .proof{flex:none;width:fit-content;max-width:58%;margin-inline:auto}
+.spread .notes,.stars>div+div{max-width:460px}
+.jacket{width:fit-content;max-width:100%;margin:60px auto 40px}
+.jacket h2{white-space:nowrap}
+.proof:before{top:-23px;height:27px}
+@media(max-width:760px){
+.spread .proof{max-width:100%;margin-top:12px}
+.spread:not(.stars){display:flex;flex-direction:column;gap:10px;margin-top:6px}
+.notes{display:contents}
+.notes .pick{order:-1;justify-content:center}
+.notes h3,.notes p{margin:0}
+.pick button{font-size:12px;padding:6px 9px}
+.proof img{max-height:34svh}
+.tag{margin:-26px auto -40px}
+.jacket h2{font-size:44px}
+}

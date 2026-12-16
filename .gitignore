@@ -6,3 +6,10 @@ dist/
 .DS_Store
 Thumbs.db
 密码.png
+.next/
+.vercel/
+next-env.d.ts
+*.tsbuildinfo
+test-results/
+playwright-report/
+.env*

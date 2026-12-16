@@ -1,0 +1,1104 @@
+body:has(.folio) {
+  background: #10131b;
+}
+.folio {
+  --paper: #e5ebfa;
+  --fg: #133b7d;
+  --pop: #1947b1;
+  --wash: #8294bf26;
+  position: relative;
+  isolation: isolate;
+  color: var(--fg);
+  max-width: none;
+  width: 100%;
+  padding-inline: max(5vw, (100% - 1280px) / 2);
+  animation: none;
+  padding-top: 26px;
+  overflow-x: clip;
+}
+.folio:before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background:
+    linear-gradient(var(--wash) 1px, transparent 1px) 0 0/28px 28px,
+    linear-gradient(90deg, var(--wash) 1px, transparent 1px) 0 0/28px 28px,
+    var(--paper);
+  transition: background-color 0.45s;
+}
+.folio p,
+.folio :is(.digits, .digits b, .date, .units, .tabs button, .credit a) {
+  color: inherit;
+}
+.folio button:hover,
+.folio .tabs button[aria-pressed="true"] {
+  color: var(--pop);
+}
+.folio button:focus-visible {
+  outline-color: var(--pop);
+}
+.folio .mast {
+  margin: 16px 0 22px;
+  position: relative;
+}
+.folio .mast h2 {
+  display: block;
+  font-size: clamp(60px, 7.5vw, 104px);
+  animation: caption 0.55s;
+}
+.folio .countdown {
+  min-width: 0;
+}
+.folio .chapters {
+  border-color: currentColor;
+}
+.folio .chapters span {
+  font: 12px monospace;
+  margin-right: 9px;
+}
+.folio .chapters button {
+  padding: 13px 0;
+}
+.folio .tabs button:after {
+  background: var(--pop);
+}
+.folio .tabs.pick button {
+  border-color: color-mix(in srgb, currentColor 32%, transparent);
+  padding: 7px 13px;
+  transition:
+    color 0.22s,
+    background 0.22s,
+    translate 0.25s;
+}
+.folio .pick button:after {
+  display: none;
+}
+.folio .pick button:is(:hover, [aria-pressed="true"]) {
+  background: var(--pop);
+  color: var(--paper) !important;
+  translate: 0 -2px;
+}
+.folio .bands {
+  gap: 30px;
+}
+.folio .bands button {
+  font: italic 24px Georgia;
+}
+.folio .page {
+  padding-top: 12px;
+}
+.folio .spread {
+  margin: 36px 0;
+  gap: 6%;
+  align-items: center;
+}
+.folio .proof {
+  box-shadow:
+    0 16px 32px #192e5930,
+    6px 6px white,
+    7px 8px #42619866;
+  background: #fffcf4;
+  rotate: -1deg;
+}
+.folio .proof:before {
+  background-image: url(/folio/washi_tape_yellowed.png);
+  rotate: 6deg;
+}
+.folio .proof:after {
+  content: "";
+  position: absolute;
+  width: clamp(75px, 9vw, 135px);
+  aspect-ratio: 1;
+  bottom: -22px;
+  right: -40px;
+  background: url(/folio/36_sticker_1800x1600.png) center/contain no-repeat;
+  pointer-events: none;
+  rotate: 13deg;
+}
+.folio .proof .paging {
+  padding-right: 34px;
+  color: #183f87;
+}
+.folio .proof img {
+  animation: pullout 0.55s ease-out;
+  max-height: 44svh;
+}
+.folio .notes {
+  position: relative;
+}
+.folio .notes h3 {
+  font: italic bold clamp(52px, 6vw, 86px)/1 Georgia;
+  letter-spacing: -0.09em;
+}
+.bunnies {
+  width: 148px;
+  height: 54px;
+  object-fit: cover;
+  rotate: -9deg;
+  margin: 0 0 -4px -10px;
+}
+.folio .notes p {
+  animation: caption 0.45s;
+  margin: 18px 0;
+}
+.contact-roll {
+  display: flex;
+  gap: 6px;
+  flex-wrap: wrap;
+  margin-top: 24px;
+  max-width: 100%;
+}
+.contact-roll button {
+  width: clamp(44px, 4.3vw, 58px);
+  background: white;
+  padding: 3px;
+  box-shadow: 0 3px 6px #13265321;
+  transition:
+    translate 0.3s,
+    rotate 0.3s;
+}
+.contact-roll button:is(:hover, [aria-pressed="true"]) {
+  rotate: 5deg;
+  translate: 0 -5px;
+  outline: 2px solid var(--pop);
+}
+.contact-roll img {
+  width: 100%;
+  aspect-ratio: 1;
+  object-fit: cover;
+  display: block;
+}
+@keyframes pullout {
+  from {
+    transform: translate(5%, -5%) rotate(5deg);
+    opacity: 0.2;
+  }
+}
+.folio:has(.mix) {
+  --paper: #071431;
+  --fg: #c4eeff;
+  --pop: #99ff6f;
+  --wash: #4a81dc22;
+}
+.folio:has(.mix):before {
+  background:
+    linear-gradient(115deg, #09234ddd, transparent 64%),
+    repeating-linear-gradient(0deg, #3b6cef16 0 1px, transparent 1px 6px),
+    var(--paper);
+}
+.folio:has(.mix) .mast h2,
+.folio:has(.arena) .mast h2 {
+  font-family: Impact, Arial, sans-serif;
+  font-weight: 900;
+  letter-spacing: -0.065em;
+}
+.folio .mix {
+  --tone: var(--pop);
+}
+.mix-scale {
+  height: 32px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 12px;
+}
+.mix-scale b {
+  width: 1.2%;
+  background: var(--pop);
+  animation: wave 0.92s ease-in-out infinite alternate;
+}
+@keyframes wave {
+  to {
+    scale: 1 0.22;
+  }
+}
+.folio .mix .blend {
+  border: 1px solid #69b8ff77;
+  background: #041129;
+  box-shadow: 0 8px 32px #004aff24;
+}
+.mix .blend img + img {
+  animation: scan 0.45s;
+}
+.mix .liner h3 {
+  font-size: clamp(52px, 6vw, 96px);
+  animation: signal 0.42s steps(3);
+}
+@keyframes signal {
+  from {
+    translate: 12px 0;
+    text-shadow:
+      -12px 2px #2867ff,
+      8px 0 #f44;
+  }
+  to {
+    translate: 0 0;
+  }
+}
+.folio :is(.mix, .arena) .pick button {
+  border-radius: 0;
+  transform: skew(-6deg);
+}
+.folio:has(.rose) {
+  --paper: #f8e6e2;
+  --fg: #622741;
+  --pop: #a51d54;
+  --wash: #ce90a130;
+}
+.folio:has(.rose):before {
+  background:
+    radial-gradient(ellipse at 30% 60%, #fff9ef, transparent 52%),
+    repeating-linear-gradient(100deg, #f8dce422 0 22px, #fff6 22px 23px),
+    var(--paper);
+}
+.folio .rose {
+  --tone: var(--pop);
+}
+.rose .liner:before {
+  content: "";
+  display: block;
+  width: 105px;
+  height: 76px;
+  background: url(/folio/chrome_butterfly.svg) center/contain no-repeat;
+  animation: flutter 4s ease-in-out infinite alternate;
+}
+@keyframes flutter {
+  to {
+    transform: translate(12px, -8px) rotate(12deg);
+  }
+}
+.rose .liner h3 {
+  font-size: clamp(48px, 6vw, 92px);
+  animation: caption 0.6s;
+}
+.rose .fan button {
+  animation: deal 0.65s backwards;
+}
+@keyframes deal {
+  from {
+    translate: 0 -34px;
+    transform: rotate(0deg);
+    opacity: 0;
+  }
+}
+.folio .credit {
+  border-color: currentColor;
+}
+
+.folio.chapter-1 {
+  --paper: #130f12;
+  --fg: #ffead3;
+  --pop: #ff946f;
+}
+.folio.chapter-1:before {
+  background:
+    linear-gradient(90deg, #1b0f0de6, #0d0b0df9),
+    url(/tape/dust.webp) center/cover;
+}
+.folio .archive {
+  max-width: none;
+  display: grid;
+  grid-template-columns: minmax(0, 2.4fr) minmax(230px, 1fr);
+  gap: 4%;
+  margin-top: 18px;
+}
+.marquee {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font: 14px monospace;
+  padding-bottom: 15px;
+}
+.marquee b {
+  font-weight: 400;
+  color: var(--pop);
+}
+.marquee b:before {
+  content: "";
+  display: inline-block;
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: currentColor;
+  margin-right: 8px;
+}
+.projection {
+  min-width: 0;
+}
+.folio .screen {
+  position: relative;
+  overflow: hidden;
+  animation: project 0.55s;
+}
+.folio .screen:after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: url(/folio/light_leak_warm_2048x1152.png) center/cover;
+  pointer-events: none;
+  animation: leak 0.95s both;
+}
+@keyframes leak {
+  to {
+    opacity: 0;
+    translate: 45% 0;
+  }
+}
+@keyframes project {
+  from {
+    clip-path: inset(49% 0);
+  }
+  to {
+    clip-path: inset(0);
+  }
+}
+.folio .shelf {
+  display: grid;
+  grid-template-columns: 100%;
+  align-content: start;
+  gap: 0;
+}
+.folio .shelf button {
+  width: 100%;
+  display: grid;
+  grid-template-columns: 66px 1fr auto;
+  align-items: center;
+  gap: 14px;
+  padding: 8px;
+  text-align: left;
+  border-top: 1px solid #ffddbd44;
+  opacity: 1;
+  transition: background 0.35s;
+}
+.folio .shelf img {
+  width: 100%;
+  aspect-ratio: 1.25;
+}
+.folio .shelf button:is(:hover, [aria-pressed="true"]) {
+  outline: none;
+  transform: none;
+  background: #ff926322;
+  color: var(--pop);
+}
+.folio .shelf button[aria-pressed="true"] {
+  box-shadow: inset 3px 0 var(--pop);
+}
+.folio .shelf small {
+  font: 12px monospace;
+  color: inherit;
+}
+.folio .reel {
+  position: relative;
+  min-height: 82px;
+  gap: 12px;
+}
+.folio .reel em {
+  animation: caption 0.4s;
+}
+.film-title {
+  height: 68px;
+  width: 130px;
+  object-fit: cover;
+  rotate: -8deg;
+}
+.folio .mast h2 {
+  color: inherit;
+  text-shadow: none;
+}
+.folio:has(.mix) .mast h2,
+.folio:has(.arena) .mast h2,
+.folio .mix .liner h3,
+.folio .arena .liner h3 {
+  font-family: Arial, sans-serif;
+  font-style: normal;
+  font-weight: 800;
+  letter-spacing: -0.05em;
+}
+#root:has(.folio) .sound {
+  background: #111721dc;
+  position: fixed;
+}
+.folio.chapter-2 {
+  --paper: #211c19;
+  --fg: #f5ebd8;
+  --pop: #ffc674;
+  --wash: transparent;
+}
+.chapter-2:before {
+  background:
+    linear-gradient(130deg, #1b1918e8, #120f0ded), url(/tape/dust.webp);
+}
+.folio:has(.favorite) {
+  --paper: #eee9ff;
+  --fg: #302953;
+  --pop: #62369d;
+}
+.folio:has(.favorite):before {
+  background:
+    radial-gradient(ellipse at 28% 60%, #f9cde6, transparent 48%),
+    linear-gradient(110deg, #eae5ff, #e5f5ff);
+}
+.folio .favorite {
+  --tone: var(--pop);
+}
+.edition-id {
+  font: 13px monospace;
+  letter-spacing: 0.1em;
+  color: var(--tone);
+  margin: 0 0 16px;
+  display: flex;
+  align-items: center;
+  gap: 15px;
+}
+.edition-id:after {
+  content: "";
+  height: 1px;
+  flex: 1;
+  background: currentColor;
+  opacity: 0.45;
+}
+.favorite .art {
+  padding: 10px;
+  border-radius: 20px;
+  background: linear-gradient(122deg, #fff, #cfaffb, #e9ffff, #f4b2da, #fff);
+  box-shadow:
+    2px 5px 0 #a39aba,
+    0 16px 34px #36206835;
+  transform: perspective(850px) rotateY(var(--tilt, -6deg))
+    rotateX(var(--pitch, 2deg));
+  transition: transform 0.24s ease-out;
+  overflow: hidden;
+}
+.favorite .art img {
+  border-radius: 12px;
+}
+.favorite .art:after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+      108deg,
+      transparent 26%,
+      #86fff733 40%,
+      #fff8 47%,
+      #efa5ff55 52%,
+      transparent 68%
+    )
+    var(--light, 85%) 0/240% 100%;
+  mix-blend-mode: screen;
+  pointer-events: none;
+}
+.favorite .liner h3 {
+  font-size: clamp(60px, 8vw, 118px);
+  letter-spacing: -0.085em;
+}
+.favorite .liner h3:after {
+  content: "";
+  display: inline-block;
+  width: 0.86em;
+  height: 0.85em;
+  background: url(/folio/chrome_heart.svg) center/contain no-repeat;
+  vertical-align: top;
+  animation: flutter 3s ease-in-out alternate infinite;
+}
+.folio .portfolio .paging {
+  margin: 12px 0 0;
+}
+.folio .viewer .paging button:hover {
+  color: var(--fg);
+}
+.folio .portfolio:not(.favorite, .arena, .manga) .liner {
+  animation: cutin 0.6s ease-out;
+}
+.folio .portfolio:is(.ye, .rocky, .drake, .don) .viewer {
+  animation: pullout 0.6s;
+}
+.folio .ye .liner h3 {
+  font-family: Arial, sans-serif;
+  font-weight: 900;
+  font-style: normal;
+}
+.folio .ye .edition-id {
+  color: #ff9278;
+}
+.folio .ye .effect,
+.folio .ye .paging {
+  color: #ff9776;
+}
+.folio .ye .effect:is(:hover, [aria-pressed="true"]) {
+  color: #111;
+}
+.folio .portfolio .rail button[aria-pressed="true"] {
+  outline-color: var(--tone);
+}
+.folio:has(.manga) {
+  --paper: #fff8ed;
+  --fg: #21192c;
+  --pop: #b11a56;
+}
+.folio:has(.manga):before {
+  background:
+    radial-gradient(#4c244525 0.95px, transparent 1px) 0 0/6px 6px,
+    var(--paper);
+}
+.folio:has(.manga) .mast h2 {
+  font-weight: bold;
+  letter-spacing: -0.07em;
+  text-shadow: 3px 3px #ff9eba;
+}
+.folio .manga {
+  --tone: var(--pop);
+  gap: 5%;
+}
+.folio .manga .art {
+  border: 3px solid var(--fg);
+  padding: 6px;
+  background: white;
+  box-shadow:
+    7px 7px var(--fg),
+    14px 14px #fc77a4;
+  animation: cutin 0.48s backwards;
+}
+.manga .liner h3 {
+  font:
+    bold italic clamp(38px, 4.2vw, 68px)/1.3 "Microsoft YaHei",
+    sans-serif;
+  color: var(--fg);
+  text-shadow: 3px 3px #ffa5c5;
+  rotate: -3deg;
+}
+.manga .liner p {
+  background: white;
+  border: 2px solid var(--fg);
+  border-radius: 26px;
+  padding: 16px 22px;
+  position: relative;
+  box-shadow: 4px 4px var(--fg);
+}
+.manga .liner p:before {
+  content: "";
+  position: absolute;
+  left: 36px;
+  top: -10px;
+  width: 15px;
+  height: 15px;
+  border: solid var(--fg);
+  border-width: 2px 0 0 2px;
+  background: white;
+  rotate: 45deg;
+}
+@keyframes cutin {
+  from {
+    translate: 30px 6px;
+    opacity: 0;
+    clip-path: inset(0 0 0 100%);
+  }
+  to {
+    clip-path: inset(0);
+  }
+}
+.folio:has(.arena) {
+  --paper: #070f15;
+  --fg: #e9fcff;
+  --pop: #5bffcc;
+}
+.folio:has(.arena):before {
+  background:
+    linear-gradient(
+      110deg,
+      transparent 30%,
+      #20797833 30% 54%,
+      transparent 54%
+    ),
+    repeating-linear-gradient(-45deg, #3563791c 0 1px, transparent 1px 8px),
+    var(--paper);
+}
+.folio .arena {
+  --tone: var(--pop);
+}
+.arena .liner h3 {
+  animation: signal 0.52s steps(4);
+  font-size: clamp(38px, 5.5vw, 82px);
+}
+.folio .arena .art {
+  border-block: 2px solid var(--pop);
+}
+.arena .art:after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: url(/folio/crt_scanline_vignette_overlay_1920x1080.png)
+    center/100% 100%;
+  opacity: 0.45;
+}
+.arena .art:before {
+  content: "";
+  position: absolute;
+  top: 0;
+  z-index: 1;
+  left: 0;
+  width: 100%;
+  height: 2px;
+  background: var(--pop);
+  box-shadow: 0 0 15px var(--pop);
+  animation: sweep 3s linear infinite;
+}
+@keyframes sweep {
+  0% {
+    top: 0;
+    opacity: 0;
+  }
+  15%,
+  80% {
+    opacity: 0.65;
+  }
+  100% {
+    top: 100%;
+    opacity: 0;
+  }
+}
+.folio.chapter-3 {
+  --paper: #f1e6c9;
+  --fg: #492d21;
+  --pop: #a23724;
+}
+.folio.chapter-3:before {
+  background:
+    linear-gradient(#f3e7cbd9, #eee3c9ef),
+    url(/tape/paper.webp) center/cover;
+}
+.letter {
+  display: grid;
+  grid-template-columns: 34% 1fr;
+  gap: 8%;
+  padding: 40px 4%;
+  align-items: start;
+}
+.letter-photo {
+  position: relative;
+  padding: 12px 12px 45px;
+  background: #fffdf2;
+  rotate: -6deg;
+  box-shadow: 0 16px 30px #40210c33;
+  animation: pullout 0.75s;
+}
+.letter-photo:before {
+  content: "";
+  background: url(/folio/washi_tape_yellowed.png) center/contain no-repeat;
+  position: absolute;
+  width: 50%;
+  height: 54px;
+  top: -27px;
+  left: 24%;
+}
+.letter-photo img {
+  width: 100%;
+  display: block;
+}
+.letter-photo img + img {
+  width: 78%;
+  position: absolute;
+  bottom: -10%;
+  clip-path: inset(0 0 18%);
+  left: 12%;
+  rotate: 5deg;
+}
+.letter-copy {
+  position: relative;
+  min-width: 0;
+  padding: 32px 7% 36px;
+  background:
+    repeating-linear-gradient(transparent 0 35px, #759cc94a 35px 36px), #fffdf4;
+  box-shadow: 0 12px 24px #44210514;
+}
+.letter-copy:after {
+  content: "";
+  position: absolute;
+  inset: 100% 0 auto;
+  height: 18px;
+  background: url(/folio/torn_paper_bottom_offwhite_2400.png) center/100% 100%;
+}
+.letter-copy p {
+  font:
+    17px/36px KaiTi,
+    serif;
+  margin: 0;
+}
+.letter-copy summary {
+  margin-top: 18px;
+  color: var(--pop);
+  line-height: 36px;
+}
+.letter-copy summary:after {
+  content: " ＋";
+}
+.letter-copy details[open] summary:after {
+  content: " －";
+}
+.letter-copy details[open] p {
+  animation: caption 0.4s;
+}
+.letter-copy .go {
+  background: var(--pop);
+  color: white !important;
+  padding: 11px 24px;
+  rotate: -3deg;
+  border: 2px dashed #fff9;
+  outline: 2px solid var(--pop);
+  transition: rotate 0.28s;
+}
+.folio .letter-copy .go:hover {
+  color: white;
+  rotate: 2deg;
+}
+.folio .loupe {
+  color: white;
+}
+.folio .loupe button:hover {
+  color: #ffc674;
+}
+@media (max-width: 760px) {
+  .folio {
+    padding-top: 24px;
+    padding-bottom: 70px;
+  }
+  .folio .mast,
+  .folio:has(.showcase, .portfolio) .mast {
+    margin: 28px 0 15px;
+    gap: 10px;
+  }
+  .folio.book .mast h2 {
+    display: block;
+    font-size: clamp(40px, 12vw, 64px);
+  }
+  .folio .countdown {
+    width: 100%;
+    padding: 0;
+    display: grid;
+    grid-template-columns: 1fr auto;
+    align-items: center;
+  }
+  .folio .countdown:before,
+  .folio .date,
+  .folio .units {
+    display: none;
+  }
+  .folio .countdown h3 {
+    font-size: 13px;
+  }
+  .folio .digits {
+    gap: 6px;
+    font-size: 10px;
+  }
+  .folio .digits b {
+    font-size: 18px;
+  }
+  .folio .chapters span {
+    display: none;
+  }
+  .folio .chapters button {
+    font-size: 13px;
+    min-height: 44px;
+  }
+  .folio .bands {
+    gap: 5px;
+    justify-content: space-between;
+  }
+  .folio .bands button {
+    font-size: clamp(16px, 4.8vw, 22px);
+  }
+  .folio .spread {
+    gap: 17px;
+    margin-top: 15px;
+  }
+  .folio .pick {
+    justify-content: center;
+    gap: 4px;
+  }
+  .folio .pick button {
+    font-size: 13px;
+  }
+  .folio .tabs.pick button {
+    padding: 7px 9px;
+  }
+  .folio .proof {
+    max-width: 94%;
+  }
+  .folio .proof img {
+    max-height: 32svh;
+  }
+  .folio .proof:after {
+    width: 64px;
+    right: -17px;
+  }
+  .folio .proof .paging {
+    font-size: 15px;
+  }
+  .folio .notes p {
+    margin: 0;
+    text-align: center;
+  }
+  .folio .notes h3 {
+    font-size: 46px;
+  }
+  .bunnies {
+    display: none;
+  }
+  .contact-roll {
+    margin-top: 0;
+    justify-content: center;
+  }
+  .folio .archive {
+    display: block;
+    margin-top: 5px;
+  }
+  .folio .shelf button {
+    grid-template-columns: 50px 1fr auto;
+  }
+  .folio .reel {
+    min-height: 62px;
+    padding: 4px 0;
+  }
+  .film-title {
+    width: 85px;
+    height: 48px;
+  }
+  .marquee {
+    font-size: 12px;
+  }
+  .folio .roster {
+    justify-content: safe center;
+  }
+  .folio .portfolio .liner h3,
+  .folio .showcase .liner h3 {
+    font-size: 38px;
+  }
+  .folio .portfolio .liner h3 {
+    overflow-wrap: anywhere;
+  }
+  .folio .portfolio .art img {
+    max-height: 31svh;
+  }
+  .folio .portfolio .liner {
+    min-width: 0;
+  }
+  .rose .liner:before {
+    display: none;
+  }
+  .rose .stage {
+    position: relative;
+  }
+  .rose .stage:after {
+    content: "";
+    width: 64px;
+    height: 70px;
+    position: absolute;
+    top: -12px;
+    right: 0;
+    background: url(/folio/chrome_butterfly.svg) center/contain no-repeat;
+    pointer-events: none;
+  }
+  .letter {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 36px;
+    padding: 20px 0;
+  }
+  .letter-photo {
+    width: 62%;
+    padding: 8px 8px 26px;
+  }
+  .letter-copy {
+    padding: 32px 6%;
+  }
+  .letter-copy p {
+    font-size: 16px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .folio *,
+  .folio *:before,
+  .folio *:after {
+    animation: none !important;
+    transition: none !important;
+  }
+  .folio .favorite .art {
+    transform: none;
+  }
+  .folio .screen:after {
+    display: none;
+  }
+}
+.folio .tabs.sleeves button {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 5px 14px 5px 5px;
+  border-radius: 3px;
+  border: 0;
+}
+.sleeves img {
+  width: 42px;
+  height: 42px;
+  object-fit: cover;
+  rotate: -5deg;
+  box-shadow: 2px 2px #17141165;
+  transition:
+    translate 0.4s,
+    rotate 0.35s;
+}
+.sleeves button:is(:hover, [aria-pressed="true"]) img {
+  rotate: 5deg;
+  translate: 0 -3px;
+}
+.folio:has(.ye) {
+  --pop: #ff916e;
+}
+.folio:has(.rocky) {
+  --pop: #f1edb5;
+}
+.folio:has(.drake) {
+  --pop: #abdfff;
+}
+.folio:has(.drake):before {
+  background: linear-gradient(#071122, #183552);
+}
+.folio:has(.don):before {
+  background: linear-gradient(120deg, #161011, #452034);
+}
+.folio .rose .fan button:nth-child(even) {
+  animation-delay: 0.08s;
+}
+.folio .favorite .viewer {
+  position: relative;
+}
+.folio .favorite .art:before {
+  content: "";
+  position: absolute;
+  z-index: 2;
+  right: 4px;
+  top: 8px;
+  width: 17%;
+  aspect-ratio: 1;
+  background: url(/folio/y2k_sparkle_trio.svg) center/contain no-repeat;
+}
+.folio .notes .tag {
+  margin: 0;
+  width: 180px;
+  height: 88px;
+  object-fit: contain;
+}
+.folio .roster {
+  padding-block: 12px;
+}
+.folio .mix .switches button,
+.folio .paging button {
+  min-height: 42px;
+}
+.folio .portfolio .effect {
+  min-height: 44px;
+}
+.folio .mix .switches {
+  padding: 0;
+}
+@media (max-width: 760px) {
+  .folio .tabs.sleeves button {
+    flex-direction: column;
+    gap: 5px;
+    padding: 7px 9px;
+  }
+  .folio .sleeves img {
+    width: 46px;
+    height: 46px;
+  }
+  .folio .tabs.roster {
+    justify-content: safe center;
+  }
+  .folio .letter-copy {
+    width: 100%;
+  }
+  .folio .digits {
+    flex-wrap: wrap;
+  }
+}
+@media (max-width: 360px) {
+  .folio .chapters button {
+    font-size: 12px;
+  }
+  .folio .countdown h3 {
+    font-size: 12px;
+  }
+  .folio .digits {
+    gap: 3px;
+  }
+  .folio .bands button {
+    font-size: 16px;
+  }
+}
+.folio .tabs.roster {
+  display: flex;
+  width: 100%;
+  flex-wrap: wrap;
+  overflow: visible;
+  gap: 8px;
+}
+.folio .portfolio .liner {
+  min-width: 0;
+}
+.folio .arena .liner h3 {
+  font-size: clamp(28px, 4.5vw, 70px);
+  white-space: nowrap;
+}
+.folio .arena .edition-id {
+  letter-spacing: 0.05em;
+}
+.folio .rocky .liner h3 {
+  transform: none;
+}
+.folio .proof:after {
+  right: -18px;
+}
+.folio .viewer .rail,
+.folio .stage .rail {
+  scroll-padding-inline: 5px;
+}
+@media (max-width: 760px) {
+  .folio .tabs.roster {
+    justify-content: center;
+    gap: 5px;
+  }
+  .folio .tabs.roster button {
+    padding: 8px;
+  }
+  .folio .tabs.sleeves {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+  .folio .tabs.sleeves button {
+    font-size: clamp(11px, 3vw, 14px);
+    padding: 6px 0;
+    white-space: normal;
+    min-height: 88px;
+  }
+  .folio .arena .liner h3 {
+    font-size: min(10vw, 44px);
+  }
+  .folio .proof:after {
+    right: -6px;
+    bottom: -18px;
+  }
+  .folio .notes .pick {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    width: 100%;
+  }
+  .folio .notes .pick button {
+    min-height: 40px;
+  }
+  .folio .portfolio .paging {
+    width: 100%;
+  }
+}

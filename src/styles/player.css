@@ -1,0 +1,145 @@
+#root .sound {
+  position: fixed;
+  gap: 4px;
+  z-index: 12;
+  padding: 0;
+}
+.sound button {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  text-shadow: 0 1px 6px black;
+  min-height: 44px;
+}
+.sound button:last-child {
+  justify-content: center;
+  width: 36px;
+  font-size: 18px;
+}
+.sound button > span:last-child {
+  max-width: min(22vw, 150px);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+button.ye-link {
+  display: block;
+  font: 14px monospace;
+  border-bottom: 1px solid currentColor;
+  padding: 12px 0;
+  margin: 10px 0;
+}
+#mixtape {
+  width: min(450px, 94vw);
+  padding: 20px 24px;
+  background: linear-gradient(155deg, #273531, #0b1110 60%);
+  color: #fffcf1;
+  border: 1px solid #ffffff35;
+  max-height: 90dvh;
+}
+#mixtape[open] {
+  display: flex;
+  flex-direction: column;
+}
+#mixtape small,
+.mix-seek {
+  font: 12px monospace;
+  opacity: 0.75;
+}
+.mix-head,
+.mix-art,
+.mix-seek,
+.mix-controls,
+.mix-list button {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+.mix-head strong {
+  margin-right: auto;
+  font:
+    italic 20px Georgia,
+    serif;
+}
+.mix-head button {
+  font-size: 26px;
+  width: 32px;
+}
+.mix-art {
+  margin: 18px 0 10px;
+}
+.mix-art img {
+  width: min(26vw, 106px);
+  box-shadow: 0 8px 18px #0006;
+}
+.mix-art strong {
+  font:
+    24px/1.08 Georgia,
+    serif;
+}
+.mix-art small {
+  display: block;
+  margin-top: 8px;
+}
+#mixtape input {
+  margin: 0;
+  color: inherit;
+  border-color: #ffffff40;
+}
+#mixtape input[type="range"] {
+  padding: 0;
+  accent-color: var(--lime);
+  cursor: pointer;
+  min-width: 0;
+}
+.mix-controls {
+  justify-content: center;
+  margin: 8px 0;
+}
+.mix-controls button {
+  width: 44px;
+  height: 44px;
+  font-size: 13px;
+}
+.mix-controls button:nth-child(2) {
+  background: var(--lime);
+  color: #121911;
+  border-radius: 50%;
+  font: bold 18px Arial;
+}
+.mix-list {
+  overflow: auto;
+  overscroll-behavior: contain;
+  height: 34dvh;
+  min-height: 100px;
+  scrollbar-width: thin;
+  scrollbar-color: #ffffff45 transparent;
+}
+.mix-list button {
+  width: 100%;
+  text-align: left;
+  padding: 13px 6px;
+  border-bottom: 1px solid #ffffff16;
+  font-size: 15px;
+}
+.mix-list button[aria-current="true"] {
+  color: var(--lime);
+  background: #edff960d;
+}
+.mix-list span {
+  flex: 1;
+}
+@media (max-width: 600px) {
+  .sound .bars {
+    display: none;
+  }
+  #mixtape {
+    padding: 14px 16px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .sound .spin,
+  .sound i {
+    animation: none;
+  }
+}

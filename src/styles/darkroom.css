@@ -1,0 +1,504 @@
+main,
+#mixtape {
+  --ink: #f6e590;
+  --lime: var(--ink);
+}
+main {
+  overflow: hidden;
+}
+main:before {
+  background:
+    linear-gradient(
+      0deg,
+      #060907f5,
+      transparent 43%,
+      transparent 76%,
+      #0308047a
+    ),
+    linear-gradient(90deg, #060a098a, transparent 49%, #03060595);
+}
+main h1 {
+  position: relative;
+  font-size: clamp(70px, min(8.6vw, 14svh), 150px);
+  animation: none;
+}
+.flourish {
+  position: absolute;
+  width: 119%;
+  left: -2%;
+  bottom: -7%;
+  pointer-events: none;
+  color: var(--ink);
+  overflow: visible;
+}
+.flourish path {
+  stroke-dasharray: 1;
+  animation: draw 0.7s 0.5s both;
+}
+.flourish path + path {
+  animation-delay: 0.88s;
+}
+@keyframes draw {
+  from {
+    stroke-dashoffset: 1;
+  }
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+main .sleeve p {
+  margin-top: 20px;
+  letter-spacing: 0.19em;
+}
+main .photo {
+  bottom: calc(33% + clamp(140px, min(13vw, 20svh), 225px));
+  left: 9%;
+  width: clamp(148px, min(16vw, 26svh), 245px);
+  transition:
+    scale 0.35s,
+    rotate 0.4s;
+}
+main .photo:after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(110deg, transparent 32%, #fff7, transparent 68%)
+    110% 0/350% 100%;
+  transition: background-position 0.68s;
+  pointer-events: none;
+}
+main .photo:hover:after {
+  background-position: -10% 0;
+}
+main nav {
+  width: clamp(292px, 28vw, 450px);
+}
+main nav button,
+main nav button:last-child {
+  animation: none;
+  isolation: isolate;
+  padding: clamp(13px, 2svh, 23px) 10px;
+  transition:
+    transform 0.4s,
+    color 0.3s;
+}
+main nav button:before {
+  inset: 0;
+  height: auto;
+  background: var(--ink);
+  z-index: -1;
+  transition: transform 0.42s cubic-bezier(0.2, 0.8, 0.23, 1);
+}
+main nav button:is(:hover, :focus-visible) {
+  color: #11150f;
+  text-shadow: none;
+}
+main nav button:is(:hover, :focus-visible) :is(em, small, span) {
+  color: inherit;
+}
+main nav em {
+  font-size: clamp(22px, 2.15vw, 36px);
+  letter-spacing: -0.045em;
+}
+main nav small {
+  color: var(--ink);
+  font: 12px monospace;
+}
+main nav span {
+  font-size: 22px;
+}
+.strip button {
+  position: relative;
+}
+.strip b {
+  position: absolute;
+  bottom: 4px;
+  left: 7px;
+  font: 10px monospace;
+  color: white;
+  text-shadow: 0 1px 3px #000;
+}
+.strip button[aria-pressed="true"] img {
+  outline: 2px solid var(--ink);
+}
+.strip button[aria-pressed="true"]:after {
+  content: "";
+  position: absolute;
+  inset: auto 0 0;
+  height: 3px;
+  background: var(--ink);
+  transform: scaleX(var(--played, 0));
+  transform-origin: left;
+  transition: transform 0.25s linear;
+}
+main .transport span {
+  animation: caption 0.5s both;
+}
+.transport small {
+  color: var(--ink);
+  font: 12px monospace;
+  margin-right: 6px;
+}
+@keyframes caption {
+  from {
+    opacity: 0;
+    translate: 0 9px;
+  }
+}
+main video {
+  animation: expose 0.85s cubic-bezier(0.2, 0.7, 0.2, 1);
+}
+@keyframes expose {
+  from {
+    scale: 1.09;
+    filter: brightness(1.65) saturate(0.25);
+    clip-path: inset(0 0 0 100%);
+  }
+  to {
+    scale: 1;
+    clip-path: inset(0);
+  }
+}
+main .photo img:first-child {
+  animation: develop 0.8s ease-out;
+}
+@keyframes develop {
+  from {
+    opacity: 0.35;
+    filter: sepia(1) brightness(2);
+  }
+}
+#root .sound {
+  background: #10151166;
+  backdrop-filter: blur(14px);
+  border: 1px solid #fff3;
+  border-radius: 36px;
+  padding: 3px 9px 3px 5px;
+  transition: background 0.35s;
+}
+#root .sound:hover {
+  background: #101511bf;
+}
+.sound .disc {
+  width: 36px;
+  height: 36px;
+}
+.sound button:last-child {
+  font-size: 16px;
+}
+@media (max-width: 760px) {
+  main .photo {
+    left: auto;
+    bottom: auto;
+    top: 14%;
+    width: clamp(102px, 27vw, 144px);
+  }
+  main h1 {
+    font-size: clamp(41px, 11.9vw, 70px);
+  }
+  main .sleeve p {
+    margin-top: 13px;
+  }
+  main nav {
+    width: 88%;
+    top: 42%;
+  }
+  main nav em {
+    font-size: 20px;
+  }
+  main nav button,
+  main nav button:last-child {
+    padding: clamp(7px, 1.13svh, 13px) 5px;
+    gap: 11px;
+  }
+  .strip b {
+    display: none;
+  }
+  .transport small {
+    display: none;
+  }
+  #root .sound {
+    top: 11px;
+  }
+  .sound .disc {
+    width: 30px;
+    height: 30px;
+  }
+}
+@media (min-width: 761px) and (max-height: 720px) {
+  main .photo {
+    width: 145px;
+    bottom: calc(34% + 124px);
+  }
+  main h1 {
+    font-size: 70px;
+  }
+}
+#mixtape {
+  border-radius: 12px;
+  background: linear-gradient(130deg, #24302d, #121816 58%);
+  padding: 20px;
+  box-shadow: 0 38px 100px #000a;
+}
+#mixtape[open] {
+  animation: caption 0.42s ease-out;
+}
+.mix-head {
+  border-bottom: 1px solid #fff3;
+  padding-bottom: 12px;
+}
+.mix-head strong,
+.mix-art strong {
+  letter-spacing: -0.035em;
+}
+.mix-head strong {
+  font-size: 18px;
+}
+.jewel {
+  position: relative;
+  flex: none;
+  width: 38%;
+}
+.jewel img {
+  position: relative;
+  width: 70%;
+  aspect-ratio: 1;
+  object-fit: cover;
+  box-shadow: 2px 5px 14px #0008;
+}
+.vinyl {
+  position: absolute;
+  left: 28%;
+  width: 70%;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  background:
+    repeating-radial-gradient(transparent 0 2px, #fff1 2px 3px),
+    conic-gradient(#070807, #444a49, #111, #050505, #393e3b, #080808);
+  box-shadow: 0 0 0 1px #fff2;
+  animation: turn 6s linear infinite paused;
+}
+.vinyl.turning {
+  animation-play-state: running;
+}
+.vinyl b {
+  width: 34%;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background: radial-gradient(
+    #131411 5%,
+    #eaaa54 6% 48%,
+    #c97836 49% 51%,
+    #eaaa54 52%
+  );
+}
+.mix-art {
+  animation: caption 0.45s;
+}
+.mix-art .jewel {
+  animation: sleeve-in 0.65s cubic-bezier(0.18, 0.7, 0.3, 1);
+}
+@keyframes sleeve-in {
+  from {
+    translate: -9px 0;
+    rotate: -6deg;
+  }
+}
+#mixtape[open] .vinyl {
+  transition: left 0.7s 0.18s cubic-bezier(0.17, 0.8, 0.2, 1);
+}
+@starting-style {
+  #mixtape[open] .vinyl {
+    left: 0;
+  }
+}
+.mix-list button {
+  padding: 8px 5px;
+  transition: background 0.25s;
+}
+.mix-list button:hover {
+  background: #ffffff0d;
+}
+.mix-list button img {
+  width: 34px;
+  height: 34px;
+  object-fit: cover;
+}
+.mix-queue {
+  display: flex;
+  flex-direction: column;
+  min-height: 0;
+}
+.mix-list {
+  height: 38dvh;
+}
+.mix-controls button {
+  transition: scale 0.2s;
+}
+.mix-controls button:hover {
+  scale: 1.1;
+}
+.mix-controls button:active {
+  scale: 0.9;
+}
+@media (min-width: 800px) {
+  #mixtape[open] {
+    width: min(880px, 92vw);
+    display: grid;
+    grid-template-columns: 45% 1fr;
+    gap: 0 30px;
+    padding: 26px 32px;
+  }
+  .mix-head {
+    grid-column: 1/-1;
+  }
+  .mix-head strong {
+    font-size: 26px;
+  }
+  .mix-art {
+    display: block;
+    margin: 26px 0 18px;
+  }
+  .jewel {
+    width: 94%;
+    margin: 0 auto 24px;
+  }
+  .mix-art strong {
+    font-size: 32px;
+  }
+  .mix-list {
+    height: min(48dvh, 420px);
+  }
+  .mix-queue {
+    padding-top: 10px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  main *,
+  #mixtape[open],
+  #mixtape *,
+  .sound * {
+    animation: none !important;
+    transition: none !important;
+  }
+  .wordmark span {
+    transform: none;
+  }
+}
+.nav-print {
+  display: none;
+}
+@media (min-width: 1000px) and (hover: hover) {
+  main nav .nav-print {
+    display: block;
+    position: absolute;
+    pointer-events: none;
+    right: calc(100% + 28px);
+    width: min(14vw, 210px);
+    aspect-ratio: 1.35;
+    object-fit: cover;
+    border: 5px solid #edeada;
+    box-shadow: 0 14px 28px #0006;
+    opacity: 0;
+    transform: translate(25px, 15px) rotate(5deg) scale(0.82);
+    transition:
+      opacity 0.23s,
+      transform 0.42s cubic-bezier(0.2, 0.8, 0.2, 1);
+  }
+  main nav button:is(:hover, :focus-visible) .nav-print {
+    opacity: 1;
+    transform: translateY(var(--drift, 0)) rotate(-7deg);
+  }
+}
+@media (max-width: 760px) and (max-height: 770px) {
+  main nav {
+    top: 40%;
+  }
+  main nav button,
+  main nav button:last-child {
+    padding-block: 6px;
+  }
+  main .photo {
+    top: 15%;
+    max-width: 113px;
+  }
+  main .sleeve > div {
+    bottom: 62%;
+  }
+}
+@media (min-width: 500px) and (max-width: 760px) {
+  main .strip {
+    width: min(88%, 510px);
+  }
+  main .strip button img {
+    aspect-ratio: 1.5;
+  }
+}
+.book .tabs button {
+  position: relative;
+  transition: color 0.3s;
+}
+.book .tabs button:after {
+  content: "";
+  position: absolute;
+  inset: auto 0 0;
+  height: 2px;
+  background: #f6e590;
+  transform-origin: left;
+  scale: 0 1;
+  transition: scale 0.38s;
+}
+.book .tabs button:is([aria-pressed="true"], :hover, :focus-visible):after {
+  scale: 1;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .book .page,
+  .book .jacket {
+    animation: turn-page 0.55s cubic-bezier(0.2, 0.7, 0.2, 1);
+  }
+  .book .page .tabs button {
+    animation: caption 0.45s backwards;
+  }
+  .book .page .tabs button:nth-child(2) {
+    animation-delay: 0.06s;
+  }
+  .book .page .tabs button:nth-child(3) {
+    animation-delay: 0.12s;
+  }
+  .book .page .tabs button:nth-child(n + 4) {
+    animation-delay: 0.18s;
+  }
+  @keyframes turn-page {
+    from {
+      opacity: 0;
+      transform: perspective(1100px) rotateY(-4deg) translateY(16px);
+    }
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .book * {
+    animation: none !important;
+    transition: none !important;
+  }
+}
+main nav button:is(:hover, :focus-visible) {
+  padding-left: 10px;
+}
+@media (hover: none) {
+  main nav button:hover:not(:active, :focus-visible) {
+    color: inherit;
+    text-shadow: 0 2px 9px #000;
+    transform: none;
+  }
+  main nav button:hover:not(:active, :focus-visible):before {
+    transform: scaleX(0);
+  }
+  main nav button:hover:not(:active, :focus-visible) small {
+    color: var(--ink);
+  }
+  main nav button:hover:not(:active, :focus-visible) span {
+    transform: none;
+  }
+}
